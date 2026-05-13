@@ -1,0 +1,10 @@
+rules_version = '2';
+// Version: 1.0.4 - Full Open Debug Mode
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Master open rule for debugging
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

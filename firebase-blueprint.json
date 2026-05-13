@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "ChatSession": {
+      "title": "Chat Session",
+      "description": "Represents a conversation between a visitor and the concierge.",
+      "type": "object",
+      "properties": {
+        "startTime": { "type": "string", "format": "date-time" },
+        "lastMessage": { "type": "string" },
+        "metadata": { "type": "object" }
+      },
+      "required": ["startTime"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "An individual message within a chat session.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "content", "timestamp"]
+    }
+  },
+  "firestore": {
+    "chats": {
+      "schema": "ChatSession",
+      "description": "Root collection for chat sessions."
+    },
+    "chats/{chatId}/messages": {
+      "schema": "ChatMessage",
+      "description": "Subcollection for messages within a session."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "The Colonnade Hotel London Virtual Concierge",
+  "description": "A premium AI concierge for The Colonnade Hotel London, providing guest assistance, local recommendations, and hotel information with an elegant British touch.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}
